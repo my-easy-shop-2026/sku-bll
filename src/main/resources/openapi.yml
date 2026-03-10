@@ -1,0 +1,69 @@
+openapi: 3.0.0
+
+info:
+  title: My API
+  description: This is my API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8085
+    description: server url
+
+paths:
+  /users:
+    get:
+      operationId: getUsers
+      description: 獲取所有用戶
+      responses:
+        200:
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+  /orderNotify/selectOne:
+    post:
+      requestBody:
+        description: selectOne取
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: # <!--- form field name
+                  type: string
+                notifyStatus: # <!--- form field name
+                  type: integer
+      operationId: selectOne
+      description: 獲取所有用戶
+      responses:
+        200:
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name: # <!--- form field name
+                    type: string
+                  notifyStatus: # <!--- form field name
+                    type: integer
+components:
+  schemas:
+    pet:
+      title: A Slack message
+      type: object
+      properties:
+        text:
+          type: string
+          description: Message text
+      required:
+        - text

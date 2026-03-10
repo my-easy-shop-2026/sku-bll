@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>com.linkpay</groupId>
+		<artifactId>common-module-parent</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+	</parent>
+	<groupId>com.linkpay</groupId>
+	<artifactId>sku-bll</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>sku-bll</name>
+	<description>sku bll service</description>
+	<properties>
+		<java.version>17</java.version>
+		<spring-boot.version>3.1.5</spring-boot.version>
+		<start-class>com.linkpay.skuBll.SkuBllApplication</start-class>
+	</properties>
+	<dependencies>
+
+		<!-- custom tools -->
+		<dependency>
+			<groupId>com.linkpay</groupId>
+			<artifactId>common-module</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+		</dependency>
+
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<version>${spring-boot.version}</version>
+				<configuration>
+					<image>
+						<builder>paketobuildpacks/builder-jammy-base:latest</builder>
+					</image>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.openapitools</groupId>
+				<artifactId>openapi-generator-maven-plugin</artifactId>
+				<version>7.1.0</version>
+				<executions>
+					<execution>
+						<id>card-base</id>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+						<configuration>
+							<inputSpec>
+								${project.basedir}/src/main/resources/openapi/output/skuBaseCompiled.yml
+							</inputSpec>
+							<generatorName>spring</generatorName>
+							<apiPackage>com.linkpay.skuBase.api</apiPackage>
+							<modelPackage>com.linkpay.skuBase.model</modelPackage>
+							<configOptions>
+								<library>spring-http-interface</library> <!-- 使用httpExchange -->
+								<interfaceOnly>true</interfaceOnly>
+								<documentationProvider>source</documentationProvider> <!-- 使用httpExchange -->
+								<useSpringBoot3>true</useSpringBoot3>	<!-- 使用spring boot 3 -->
+								<generatedConstructorWithRequiredArgs>false</generatedConstructorWithRequiredArgs> <!-- 避免和NoArgsConstructor衝突 -->
+								<additionalModelTypeAnnotations> <!-- 加annotation -->
+									@com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
+									@com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+								</additionalModelTypeAnnotations>
+							</configOptions>
+							<generateSupportingFiles>false</generateSupportingFiles> <!--這行一定要加-->
+						</configuration>
+					</execution>
+
+					<execution>
+						<id>card-bll</id>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+						<configuration>
+							<inputSpec>
+								${project.basedir}/src/main/resources/openapi/output/skuBllCompiled.yml
+							</inputSpec>
+							<generatorName>spring</generatorName>
+							<apiPackage>com.linkpay.skuBll.api</apiPackage>
+							<modelPackage>com.linkpay.skuBll.model</modelPackage>
+							<configOptions>
+								<delegatePattern>true</delegatePattern>
+								<skipDefaultInterface>false</skipDefaultInterface>
+								<generateSupportingFiles>true</generateSupportingFiles>
+								<supportingFilesToGenerate>ApiUtil.java</supportingFilesToGenerate>
+								<useSpringBoot3>true</useSpringBoot3>
+								<generatedConstructorWithRequiredArgs>false</generatedConstructorWithRequiredArgs> <!-- 避免和NoArgsConstructor衝突 -->
+								<additionalModelTypeAnnotations>
+									@com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
+									@com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+								</additionalModelTypeAnnotations>
+								<openApiNullable>false</openApiNullable>
+								<serializableModel>true</serializableModel>
+								<useOptional>true</useOptional>
+							</configOptions>
+							<schemaMappings>
+								HttpServletRequest=jakarta.servlet.http.HttpServletRequest,
+								Filtered=com.linkpay.commonModule.model.Filtered
+							</schemaMappings>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
